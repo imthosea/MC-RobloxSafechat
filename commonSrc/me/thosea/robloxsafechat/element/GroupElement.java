@@ -42,7 +42,7 @@ public abstract class GroupElement extends SafechatElement {
 			// that got good-enough alignment
 			// ...any CSS enjoyers?
 			if(y < high) y = Math.ceilDiv(high, buttonHeight) * buttonHeight + offset;
-			if(y > low) y = Math.floorDiv(low, buttonHeight) * buttonHeight + offset;
+			if(y > low) y = (Math.floorDiv(low, buttonHeight) - 1) * buttonHeight + offset;
 		}
 
 		boolean stillExpanded = super.isSelected(); /* isHovered */
