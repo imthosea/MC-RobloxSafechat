@@ -35,14 +35,15 @@ public abstract class GroupElement extends SafechatElement {
 		if(button != null) {
 			x -= buttonWidth;
 			y += (list.size() / 2) * buttonHeight;
+			// -1 because last entry doesn't count
 			int high = list.size() * buttonHeight - buttonHeight;
+			// height-14 = top of chat bar, -1 cause Y starts at the top of a button
 			int low = WindowUtils.getScreenHeight() - 14 - buttonHeight;
 			int offset = y % buttonHeight; // replacement for the super hacky renderY
-			// after 2 hours of trying junk, this is the only thing
-			// that got good-enough alignment
-			// ...any CSS enjoyers?
 			if(y < high) y = Math.ceilDiv(high, buttonHeight) * buttonHeight + offset;
 			if(y > low) y = Math.floorDiv(low, buttonHeight) * buttonHeight + offset;
+			// after 2 hours of trying junk, this got good enough alignment
+			// ...any CSS enjoyers?
 		}
 
 		boolean stillExpanded = super.isSelected(); /* isHovered */
