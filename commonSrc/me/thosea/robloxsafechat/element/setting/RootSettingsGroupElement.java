@@ -24,17 +24,15 @@ public final class RootSettingsGroupElement extends GroupElement {
 				var presets = MessageHandler.getAllPresets();
 				if(presets.isEmpty()) {
 					list.add(new SettingsButtonElement(Component.translatable("config_preset_none"), () -> {}));
-				} else {
-					for(SafechatGroup preset : presets) {
-						String name = preset.text();
-						String displayName = name.equals(config.selectedPreset.get())
-								? "> " + name
-								: name;
-						list.add(new SettingsButtonElement(Component.literal(displayName), () -> {
-							config.selectedPreset.load(name);
-							ConfigHandler.write();
-						}));
-					}
+				} else for(SafechatGroup preset : presets) {
+					String name = preset.text();
+					String displayName = name.equals(config.selectedPreset.get())
+							? "> " + name
+							: name;
+					list.add(new SettingsButtonElement(Component.literal(displayName), () -> {
+						config.selectedPreset.load(name);
+						ConfigHandler.write();
+					}));
 				}
 			}
 		});
