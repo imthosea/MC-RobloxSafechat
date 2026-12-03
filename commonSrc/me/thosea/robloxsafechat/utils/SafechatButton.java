@@ -53,11 +53,8 @@ public class SafechatButton extends Button {
 		} else if(/*super.*/!clicked(mouseX, mouseY)) {
 			return false;
 		}
-		boolean result = onPress.getAsBoolean();
-		if(result) {
-			playDownSound(Minecraft.getInstance().getSoundManager());
-		}
-		return result;
+		playDownSound(Minecraft.getInstance().getSoundManager());
+		return onPress.getAsBoolean();
 	}
 
 	public void refresh() {
