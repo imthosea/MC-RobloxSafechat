@@ -9,9 +9,11 @@ import me.thosea.robloxsafechat.vcommon.config.SafechatConfig;
 import me.thosea.robloxsafechat.vcommon.entry.SafechatGroup;
 import me.thosea.robloxsafechat.vcommon.msg.MessageHandler;
 import net.minecraft.Util;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.ConfirmLinkScreen;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-import java.net.URI;
 import java.util.List;
 
 public final class RootSettingsGroupElement extends GroupElement {
@@ -60,7 +62,13 @@ public final class RootSettingsGroupElement extends GroupElement {
 		});
 
 		list.add(new SettingsButtonElement(Component.translatable("config_tg_website"), () -> {
-			Util.getPlatform().openUri(URI.create("https://tinygames.teamcelestial.org/projects/mc-safechat/home"));
+			Minecraft minecraft = Minecraft.getInstance();
+			Screen parent = minecraft.screen;
+			Minecraft.getInstance().setScreen(new ConfirmLinkScreen(
+					result -> minecraft.setScreen(parent),
+					"https://tinygames.teamcelestial.org/projects/mc-safechat/home",
+					/*trusted*/ true
+			));
 		}));
 		list.add(new SettingsButtonElement(Component.translatable("config_open_folder"), () -> {
 			Util.getPlatform().openUri(SafechatConstants.CONFIG_FILE.toUri());
