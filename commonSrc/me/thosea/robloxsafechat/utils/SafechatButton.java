@@ -48,7 +48,9 @@ public class SafechatButton extends Button {
 
 	@Override
 	public boolean mouseClicked(double mouseX, double mouseY, int clickType) {
-		if(clickType != 0 || /*super.*/!clicked(mouseX, mouseY)) {
+		if(clickType != 0) {
+			return true; // nothing
+		} else if(/*super.*/!clicked(mouseX, mouseY)) {
 			return false;
 		}
 		boolean result = onPress.getAsBoolean();
