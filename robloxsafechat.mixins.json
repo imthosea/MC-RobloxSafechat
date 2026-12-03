@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "me.thosea.robloxsafechat.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "MixinChatScreen",
+    "MixinClientPacketListener"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
