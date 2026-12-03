@@ -36,13 +36,13 @@ public abstract class GroupElement extends SafechatElement {
 			x -= buttonWidth;
 			y += (list.size() / 2) * buttonHeight;
 			int high = list.size() * buttonHeight - buttonHeight;
-			int low = WindowUtils.getGuiScaledHeight() - buttonHeight;
+			int low = WindowUtils.getScreenHeight() - 14 - buttonHeight;
 			int offset = y % buttonHeight; // replacement for the super hacky renderY
 			// after 2 hours of trying junk, this is the only thing
 			// that got good-enough alignment
 			// ...any CSS enjoyers?
 			if(y < high) y = Math.ceilDiv(high, buttonHeight) * buttonHeight + offset;
-			if(y > low) y = (Math.floorDiv(low, buttonHeight) - 1) * buttonHeight + offset;
+			if(y > low) y = Math.floorDiv(low, buttonHeight) * buttonHeight + offset;
 		}
 
 		boolean stillExpanded = super.isSelected(); /* isHovered */

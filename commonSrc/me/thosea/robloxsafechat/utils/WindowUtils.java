@@ -1,28 +1,13 @@
 package me.thosea.robloxsafechat.utils;
 
-import com.mojang.blaze3d.platform.Window;
 import net.minecraft.client.Minecraft;
-
-import java.util.Objects;
 
 public final class WindowUtils {
 	private WindowUtils() {}
 
-	private static final Window window = Minecraft.getInstance().getWindow();
+	private static final Minecraft minecraft = Minecraft.getInstance();
 
-	static {
-		Objects.requireNonNull(window);
-	}
-
-	public static int getGuiScaledWidth() {
-		return window.getGuiScaledWidth();
-	}
-	public static int getGuiScaledHeight() {
-		return window.getGuiScaledHeight();
-	}
-
-	@SuppressWarnings("MathClampMigration") // why does Math have the WORST OVERLOADS
-	public static int clamp(int value, int min, int max) {
-		return Math.min(max, Math.max(value, min));
+	public static int getScreenHeight() {
+		return minecraft.screen != null ? minecraft.screen.height : 0;
 	}
 }
