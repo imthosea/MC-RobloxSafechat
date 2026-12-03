@@ -14,8 +14,6 @@ import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-import java.util.List;
-
 public final class RootSettingsGroupElement extends GroupElement {
 	public RootSettingsGroupElement() {
 		super(null);
@@ -23,7 +21,7 @@ public final class RootSettingsGroupElement extends GroupElement {
 		var config = SafechatConfig.INSTANCE;
 		list.add(new GroupElement(Component.translatable("config_preset", config.selectedPreset.get())) {
 			{
-				List<SafechatGroup> presets = MessageHandler.getPresets();
+				var presets = MessageHandler.getAllPresets();
 				if(presets.isEmpty()) {
 					list.add(new SettingsButtonElement(Component.translatable("config_preset_none"), () -> {}));
 				} else {
