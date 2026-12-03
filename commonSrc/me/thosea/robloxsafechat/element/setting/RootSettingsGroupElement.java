@@ -60,7 +60,7 @@ public final class RootSettingsGroupElement extends GroupElement {
 		});
 
 		list.add(new SettingsButtonElement(Component.translatable("config_tg_website"), () -> {
-			Util.getPlatform().openUri(URI.create("https://tinygames.teamcelestial.org/"));
+			Util.getPlatform().openUri(URI.create("https://tinygames.teamcelestial.org/projects/mc-safechat/home"));
 		}));
 		list.add(new SettingsButtonElement(Component.translatable("config_open_folder"), () -> {
 			Util.getPlatform().openUri(SafechatConstants.CONFIG_FILE.toUri());
