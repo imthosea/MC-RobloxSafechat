@@ -15,6 +15,8 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 public final class RootSettingsGroupElement extends GroupElement {
+	private static final String ONLINE_URL = "https://tinygames.teamcelestial.org/projects/mc-safechat/home";
+
 	public RootSettingsGroupElement() {
 		super(null);
 
@@ -54,8 +56,11 @@ public final class RootSettingsGroupElement extends GroupElement {
 			Minecraft minecraft = Minecraft.getInstance();
 			Screen parent = minecraft.screen;
 			Minecraft.getInstance().setScreen(new ConfirmLinkScreen(
-					result -> minecraft.setScreen(parent),
-					"https://tinygames.teamcelestial.org/projects/mc-safechat/home",
+					result -> {
+						Util.getPlatform().openUri(ONLINE_URL);
+						minecraft.setScreen(parent);
+					},
+					ONLINE_URL,
 					/*trusted*/ true
 			));
 		}));
