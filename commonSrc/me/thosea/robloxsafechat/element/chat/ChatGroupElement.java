@@ -38,6 +38,6 @@ public final class ChatGroupElement extends GroupElement {
 			ChatScreenContext.send(group.text());
 			return !SafechatConfig.INSTANCE.closeAfterSend.get();
 		}
-		return false;
+		return true;
 	}
 }
