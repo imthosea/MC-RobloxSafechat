@@ -8,13 +8,9 @@ neoforge = "21.1.265"
 
 fabricMinecraftRange = "1.21.1"
 forgeMinecraftRange = "[1.21.1]"
+jarTitle = "1.21.1"
 
 fabricLoader = "0.15.0"
-
-jarTitle = "1.21.1"
-#publishTitle = "(1.21.1)"
-#publishVersions = "1.21.1"
-#publishLoaders = "fabric,neoforge"
 
 [libraries]
 fabric-minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
