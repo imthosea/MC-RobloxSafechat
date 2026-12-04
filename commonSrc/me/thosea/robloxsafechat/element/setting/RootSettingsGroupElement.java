@@ -56,8 +56,8 @@ public final class RootSettingsGroupElement extends GroupElement {
 			Minecraft minecraft = Minecraft.getInstance();
 			Screen parent = minecraft.screen;
 			Minecraft.getInstance().setScreen(new ConfirmLinkScreen(
-					result -> {
-						Util.getPlatform().openUri(ONLINE_URL);
+					confirm -> {
+						if(confirm) Util.getPlatform().openUri(ONLINE_URL);
 						minecraft.setScreen(parent);
 					},
 					ONLINE_URL,
