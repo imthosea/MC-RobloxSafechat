@@ -18,7 +18,7 @@ public abstract class GroupElement extends SafechatElement {
 
 	@Override
 	protected boolean onClick() {
-		return false;
+		return true;
 	}
 
 	@Override
