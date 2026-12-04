@@ -67,7 +67,7 @@ public final class RootSettingsGroupElement extends GroupElement {
 		list.add(new SettingsButtonElement(Component.translatable("config_open_folder"), () -> {
 			Util.getPlatform().openUri(SafechatConstants.CONFIG_FILE.toUri());
 		}));
-		list.add(new SettingsButtonElement(Component.translatable("config_open_msg_folder"), () -> {
+		list.add(new SettingsButtonElement(Component.translatable("config_open_presets_folder"), () -> {
 			Util.getPlatform().openUri(SafechatConstants.PRESETS_FOLDER.toUri());
 		}));
 		list.add(new SettingsButtonElement(Component.translatable("config_reload"), () -> {
