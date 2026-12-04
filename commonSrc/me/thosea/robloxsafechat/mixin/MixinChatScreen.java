@@ -43,6 +43,8 @@ public abstract class MixinChatScreen extends Screen {
 
 	@Inject(method = "init", at = @At("TAIL"))
 	private void afterInit(CallbackInfo ci) {
+		// 34 for the actual buttons, 8 for some padding
+		this.input.setWidth(input.getWidth() - 34 - 8);
 		safechat$chatsButton = new SafechatImageButton(
 				20,
 				() -> new ChatGroupElement(MessageHandler.getSelectedPreset(), /*isRoot*/ true),
