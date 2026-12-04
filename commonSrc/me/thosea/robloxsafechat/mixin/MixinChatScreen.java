@@ -1,6 +1,5 @@
 package me.thosea.robloxsafechat.mixin;
 
-import com.mojang.blaze3d.platform.Window;
 import com.mojang.blaze3d.systems.RenderSystem;
 import me.thosea.robloxsafechat.RobloxSafechat;
 import me.thosea.robloxsafechat.element.GroupElement;
@@ -21,7 +20,6 @@ import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -150,77 +148,10 @@ public abstract class MixinChatScreen extends Screen {
 			} else {
 				icon = normal;
 			}
-
 			RenderSystem.enableBlend();
 			RenderSystem.defaultBlendFunc();
-			float opacity = getOpacity(mouseX, mouseY) * SafechatConfig.INSTANCE.opacityMultiplier.get();
-			RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, opacity);
-			graphics.blitSprite(icon,
-					this.getX(), this.getY(),
-					this.width, this.height);
-			RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+			graphics.blitSprite(icon, getX(), getY(), this.width, this.height);
 			RenderSystem.disableBlend();
-		}
-
-		private int lastMouseX;
-		private int lastMouseY;
-		private long lastMouseMoveTime; // milliseconds
-
-		private float getOpacity(int mouseX, int mouseY) {
-			if(this.isHovered() || selected()) {
-				return 1f;
-			} else if(safechat$chatsButton.isHovered()
-					|| safechat$settingsButton.isHovered()
-					|| safechat$ctx != null
-					|| !SafechatConfig.INSTANCE.mouseAffectsOpacity.get()) {
-				return Math.max(0.6f, getChatFillOpacity());
-			} else {
-				Window window = Minecraft.getInstance().getWindow();
-				float xDelta = (float) (getX() - mouseX) / window.getScreenWidth();
-				float yDelta = (float) (getY() - mouseY) / window.getScreenHeight();
-
-				double dist = 1f - (Math.sqrt((xDelta * xDelta) + (yDelta * yDelta)) + 0.5);
-
-				long timeSinceMouseMove;
-				if(lastMouseX != mouseX || lastMouseY != mouseY) {
-					lastMouseX = mouseX;
-					lastMouseY = mouseY;
-					lastMouseMoveTime = System.currentTimeMillis();
-					timeSinceMouseMove = 0;
-				} else {
-					timeSinceMouseMove = System.currentTimeMillis() - lastMouseMoveTime;
-				}
-				timeSinceMouseMove -= 800;
-
-				float opacityBonus;
-				if(timeSinceMouseMove <= 0) {
-					opacityBonus = 0.2f;
-				} else if(timeSinceMouseMove >= 1200) {
-					opacityBonus = -0.1f;
-				} else {
-					opacityBonus = Mth.lerp(
-							(float) timeSinceMouseMove / 1200f,
-							0.2f,
-							-0.1f
-					);
-				}
-
-				if(!SafechatConfig.INSTANCE.chatFieldFillAffectsOpacity.get()) {
-					return (float) dist * 0.9f + opacityBonus;
-				} else {
-					return Math.max((float) dist * 0.9f, getChatFillOpacity()) + opacityBonus;
-				}
-			}
-		}
-
-		private float getChatFillOpacity() {
-			var font = Minecraft.getInstance().font;
-			int displayPos = input.displayPos;
-			int displayedWidth = font.width(input.getValue().substring(displayPos));
-			if(displayedWidth == 0) return 1f;
-
-			float cover = ((float) (displayedWidth - 90) / (float) (input.getInnerWidth() - 80));
-			return 1f - Math.min(1f, cover);
 		}
 
 		// Don't allow arrow keys

@@ -49,13 +49,6 @@ public final class RootSettingsGroupElement extends GroupElement {
 				list.add(new SettingsButtonElement(config.flipGroups));
 			}
 		});
-		list.add(new GroupElement(Component.translatable("config_opacity_settings")) {
-			{
-				list.add(new SettingsButtonElement(config.opacityMultiplier));
-				list.add(new SettingsButtonElement(config.chatFieldFillAffectsOpacity));
-				list.add(new SettingsButtonElement(config.mouseAffectsOpacity));
-			}
-		});
 
 		list.add(new SettingsButtonElement(Component.translatable("config_tg_website"), () -> {
 			Minecraft minecraft = Minecraft.getInstance();
