@@ -2,10 +2,10 @@ package me.thosea.robloxsafechat.forge.platform;
 
 import me.thosea.robloxsafechat.vcommon.PlatformMethods;
 import me.thosea.robloxsafechat.vcommon.SafechatConstants;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.fml.loading.FMLLoader;
-import net.neoforged.fml.loading.FMLPaths;
-import net.neoforged.fml.loading.LoadingModList;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.loading.FMLLoader;
+import net.minecraftforge.fml.loading.FMLPaths;
+import net.minecraftforge.fml.loading.LoadingModList;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -34,7 +34,6 @@ public final class ForgePlatformMethods implements PlatformMethods {
 		return !FMLLoader.isProduction();
 	}
 
-	@SuppressWarnings("UnstableApiUsage")
 	@Override
 	public InputStream readFromJar(String name) throws IOException {
 		return Files.newInputStream(LoadingModList.get()

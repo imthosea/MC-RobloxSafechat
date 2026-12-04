@@ -21,6 +21,16 @@ public abstract class GroupElement extends SafechatElement {
 		return true;
 	}
 
+	// from JDK 21:
+	private static int ceilDiv(int x, int y) {
+		final int q = x / y;
+		// if the signs are the same and modulo not zero, round up
+		if((x ^ y) >= 0 && (q * y != x)) {
+			return q + 1;
+		}
+		return q;
+	}
+
 	@Override
 	public void update(int x, int y, int mouseX, int mouseY) {
 		super.update(x, y, mouseX, mouseY);
@@ -40,7 +50,7 @@ public abstract class GroupElement extends SafechatElement {
 			// height-14 = top of chat bar, -1 cause Y starts at the top of a button
 			int low = WindowUtils.getScreenHeight() - 14 - buttonHeight;
 			int offset = y % buttonHeight; // replacement for the super hacky renderY
-			if(y < high) y = Math.ceilDiv(high, buttonHeight) * buttonHeight + offset;
+			if(y < high) y = ceilDiv(high, buttonHeight) * buttonHeight + offset;
 			if(y > low) y = Math.floorDiv(low, buttonHeight) * buttonHeight + offset;
 			// after 2 hours of trying junk, this got good enough alignment
 			// ...any CSS enjoyers?

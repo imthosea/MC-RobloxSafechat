@@ -14,7 +14,6 @@ import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.ImageButton;
-import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.client.gui.screens.Screen;
@@ -105,6 +104,7 @@ public abstract class MixinChatScreen extends Screen {
 		final ResourceLocation hovered;
 		final ResourceLocation selected;
 		final ResourceLocation error;
+		@SuppressWarnings("DataFlowIssue")
 		SafechatImageButton(
 				int xOff,
 				Supplier<GroupElement> getRoot,
@@ -116,9 +116,10 @@ public abstract class MixinChatScreen extends Screen {
 		) {
 			super(
 					MixinChatScreen.this.width - xOff, MixinChatScreen.this.height - 14, // x/y
-					12, 12, // width/height
-					/*(ignored)*/ new WidgetSprites(normal, normal, normal, normal),
-					button -> {}, Component.empty()
+					12, 12, // width/height,
+					-1, -1, // u/v (ignored, we override rendering)
+					null, // icon (ignored, we override rendering)
+					button -> {}
 			);
 			this.getRoot = getRoot;
 			this.getIsError = getIsError;
@@ -150,7 +151,7 @@ public abstract class MixinChatScreen extends Screen {
 			}
 			RenderSystem.enableBlend();
 			RenderSystem.defaultBlendFunc();
-			graphics.blitSprite(icon, getX(), getY(), this.width, this.height);
+			graphics.blit(icon, getX(), getY(), 0, 0, this.width, this.height, 12, 12);
 			RenderSystem.disableBlend();
 		}
 

@@ -7,6 +7,8 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.tooltip.MenuTooltipPositioner;
 import net.minecraft.network.chat.Component;
 
 import java.util.function.BooleanSupplier;
@@ -58,8 +60,8 @@ public class SafechatButton extends Button {
 	}
 
 	public void refresh() {
-		setWidth(SafechatButton.width());
-		setHeight(SafechatButton.height());
+		this.width = SafechatButton.width();
+		this.height = SafechatButton.height();
 
 		if(SafechatConfig.INSTANCE.showArrowsNextToGroups.get() && this.isGroup) {
 			super.setMessage(Component.literal("< ").append(text));
@@ -85,7 +87,10 @@ public class SafechatButton extends Button {
 
 	public void render(GuiGraphics graphics) {
 		this.renderWidget(graphics, 0, 0, 0f);
-		this.tooltip.refreshTooltipForNextRenderPass(isHovered(), isFocused(), getRectangle());
+		Screen screen = Minecraft.getInstance().screen;
+		if(isHovered && screen != null && getTooltip() != null) {
+			screen.setTooltipForNextRenderPass(getTooltip(), new MenuTooltipPositioner(this), this.isFocused());
+		}
 	}
 
 	public void updateIsHovered(double mouseX, double mouseY) {

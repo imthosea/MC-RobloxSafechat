@@ -20,9 +20,12 @@ public final class ChatGroupElement extends GroupElement {
 		super(!isRoot ? Component.literal(group.text()) : null);
 		this.group = group;
 		for(SafechatEntry entry : group.entries()) {
-			switch(entry) {
-				case SafechatChat subChat -> list.add(new ChatButtonElement(subChat));
-				case SafechatGroup subGroup -> list.add(new ChatGroupElement(subGroup, false));
+			if(entry instanceof SafechatChat subChat) {
+				list.add(new ChatButtonElement(subChat));
+			} else if(entry instanceof SafechatGroup subGroup) {
+				list.add(new ChatGroupElement(subGroup, false));
+			} else {
+				throw new AssertionError("unknown entry " + entry);
 			}
 		}
 	}
