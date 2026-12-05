@@ -5,11 +5,9 @@ import me.thosea.robloxsafechat.vcommon.SafechatConstants;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.fml.loading.FMLLoader;
 import net.neoforged.fml.loading.FMLPaths;
-import net.neoforged.fml.loading.LoadingModList;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.file.Files;
 import java.nio.file.Path;
 
 @SuppressWarnings("unused")
@@ -26,20 +24,21 @@ public final class ForgePlatformMethods implements PlatformMethods {
 
 	@Override
 	public boolean isOnServer() {
-		return FMLLoader.getDist() == Dist.DEDICATED_SERVER;
+		return FMLLoader.getCurrent().getDist() == Dist.DEDICATED_SERVER;
 	}
 
 	@Override
 	public boolean isDevEnv() {
-		return !FMLLoader.isProduction();
+		return !FMLLoader.getCurrent().isProduction();
 	}
 
 	@SuppressWarnings("UnstableApiUsage")
 	@Override
 	public InputStream readFromJar(String name) throws IOException {
-		return Files.newInputStream(LoadingModList.get()
+		return FMLLoader.getCurrent().getLoadingModList()
 				.getModFileById(SafechatConstants.MOD_ID)
 				.getFile()
-				.findResource(name));
+				.getContents()
+				.openFile(name);
 	}
 }

@@ -1,18 +1,21 @@
 package me.thosea.robloxsafechat.utils;
 
-import com.mojang.blaze3d.vertex.PoseStack;
 import me.thosea.robloxsafechat.vcommon.config.SafechatConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.ARGB;
+import org.joml.Matrix3x2fStack;
+import org.jspecify.annotations.Nullable;
 
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
 
-public class SafechatButton extends Button {
+public class SafechatButton extends Button.Plain {
 	private static final float BASE_WIDTH = 100;
 	private static final float BASE_HEIGHT = 20;
 
@@ -24,6 +27,8 @@ public class SafechatButton extends Button {
 
 	private Component text;
 	private float textScale;
+
+	private boolean isNameTooltip;
 
 	public SafechatButton(Component text, boolean isGroup, BooleanSupplier onPress) {
 		super(
@@ -45,12 +50,17 @@ public class SafechatButton extends Button {
 		this.text = msg;
 		setTooltip(null);
 	}
+	@Override
+	public void setTooltip(@Nullable Tooltip tooltip) {
+		this.isNameTooltip = false;
+		super.setTooltip(tooltip);
+	}
 
 	@Override
-	public boolean mouseClicked(double mouseX, double mouseY, int clickType) {
-		if(clickType != 0) {
+	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+		if(!isValidClickButton(event.buttonInfo())) {
 			return true; // nothing
-		} else if(/*super.*/!clicked(mouseX, mouseY)) {
+		} else if(!isMouseOver(event.x(), event.y())) {
 			return false;
 		}
 		playDownSound(Minecraft.getInstance().getSoundManager());
@@ -73,22 +83,29 @@ public class SafechatButton extends Button {
 		float biggerBy = width / (SafechatButton.BASE_WIDTH - 4);
 		this.textScale = biggerBy <= 1f ? scale : scale * (1f / biggerBy);
 
-		if(getTooltip() == null || getTooltip().message == this.text) {
+		Tooltip tooltip = this.tooltip.get();
+		if(tooltip == null || isNameTooltip) {
 			float textScaleThreshold = SafechatConfig.INSTANCE.textScaleThreshold.get();
 			if(textScaleThreshold < 1f && biggerBy >= textScaleThreshold) {
-				setTooltip(Tooltip.create(this.text));
+				super.setTooltip(Tooltip.create(text));
+				isNameTooltip = true;
 			} else {
 				setTooltip(null);
 			}
 		}
 	}
 
-	public void render(GuiGraphics graphics) {
-		this.renderWidget(graphics, 0, 0, 0f);
-		this.tooltip.refreshTooltipForNextRenderPass(isHovered(), isFocused(), getRectangle());
+	public void render(GuiGraphicsExtractor graphics) {
+		// for 26.3 & 26.4 compat
+		extractDefaultSprite(graphics);
+		extractString(graphics);
+		tooltip.refreshTooltipForNextRenderPass(
+				graphics, graphics.mouseX, graphics.mouseY,
+				isHovered(), isFocused(), getRectangle()
+		);
 	}
 
-	public void updateIsHovered(double mouseX, double mouseY) {
+	public void updateIsHovered(int mouseX, int mouseY) {
 		// usually isHovered is only set at render
 		this.isHovered = mouseX >= getX()
 				&& mouseY >= getY()
@@ -96,13 +113,14 @@ public class SafechatButton extends Button {
 				&& mouseY < getY() + getHeight();
 	}
 
-	@Override
-	public void renderString(GuiGraphics graphics, Font font, int color) {
-		PoseStack pose = graphics.pose();
-		pose.pushPose();
-		pose.translate(getX() + (width * 0.5f), getY() + (height * 0.5f), 0);
-		pose.scale(textScale, textScale, 1);
-		graphics.drawCenteredString(font, getMessage(), /*x*/ 0, /*y*/ -4, color);
-		pose.popPose();
+	private void extractString(GuiGraphicsExtractor graphics) {
+		Font font = Minecraft.getInstance().font;
+		int color = ARGB.white(getAlpha());
+		Matrix3x2fStack pose = graphics.pose();
+		pose.pushMatrix();
+		pose.translate(getX() + (width * 0.5f), getY() + (height * 0.5f));
+		pose.scale(textScale, textScale);
+		graphics.centeredText(font, getMessage(), /*x*/ 0, /*y*/ -4, color);
+		pose.popMatrix();
 	}
 }

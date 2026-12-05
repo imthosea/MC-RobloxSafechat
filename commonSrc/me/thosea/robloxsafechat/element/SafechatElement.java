@@ -1,7 +1,8 @@
 package me.thosea.robloxsafechat.element;
 
 import me.thosea.robloxsafechat.utils.SafechatButton;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
 
@@ -24,7 +25,7 @@ public abstract class SafechatElement {
 		button.updateIsHovered(mouseX, mouseY);
 	}
 
-	public void render(GuiGraphics graphics) {
+	public void render(GuiGraphicsExtractor graphics) {
 		if(button != null) button.render(graphics);
 	}
 
@@ -32,8 +33,8 @@ public abstract class SafechatElement {
 		return button == null || button.isHovered();
 	}
 
-	public boolean mouseClicked(double mouseX, double mouseY, int clickType) {
-		return button != null && button.mouseClicked(mouseX, mouseY, clickType);
+	public boolean mouseClicked(MouseButtonEvent event) {
+		return button != null && button.mouseClicked(event, /*doubleClick*/ false);
 	}
 
 	public void refresh() {

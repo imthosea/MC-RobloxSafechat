@@ -10,7 +10,7 @@ public record ChatScreenContext(ImageButton openedButton, GroupElement root) {
 	public static void send(String text) {
 		Minecraft client = Minecraft.getInstance();
 		if(client.player == null) return;
-		if(!(client.screen instanceof ChatScreen chat)) return;
+		if(!(client.gui.screen() instanceof ChatScreen chat)) return;
 
 		if(SafechatConfig.INSTANCE.instantlySend.get()) {
 			if(text.startsWith("/")) {

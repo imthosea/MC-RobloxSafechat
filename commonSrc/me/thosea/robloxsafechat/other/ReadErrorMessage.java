@@ -18,21 +18,18 @@ public final class ReadErrorMessage {
 	public static void maybeSend() {
 		if(!ConfigHandler.isIsReadError() && !MessageHandler.isIsReadError()) return;
 
-		ChatComponent chat = Minecraft.getInstance().gui.getChat();
+		ChatComponent chat = Minecraft.getInstance().gui.hud.getChat();
 		var weFailed = Component.translatable("config_chat_error_1");
 		var readLog = Component.translatable("config_chat_error_2").withStyle(style -> {
 			Path log = PlatformMethods.INSTANCE.getGameFolder().resolve("logs/latest.log");
 			return style
 					.withUnderlined(true)
 					.withColor(ChatFormatting.GREEN)
-					.withHoverEvent(new HoverEvent(
-							HoverEvent.Action.SHOW_TEXT,
-							Component.translatable("config_chat_error_2_hover")
-					))
-					.withClickEvent(new ClickEvent(ClickEvent.Action.OPEN_FILE, log.toAbsolutePath().toString()));
+					.withHoverEvent(new HoverEvent.ShowText(Component.translatable("config_chat_error_2_hover")))
+					.withClickEvent(new ClickEvent.OpenFile(log.toAbsolutePath()));
 		});
 		var couldDeleteToo = Component.translatable("config_chat_error_3");
-		chat.addMessage(Component.empty().append(weFailed).append(readLog));
-		chat.addMessage(couldDeleteToo);
+		chat.addClientSystemMessage(Component.empty().append(weFailed).append(readLog));
+		chat.addClientSystemMessage(couldDeleteToo);
 	}
 }

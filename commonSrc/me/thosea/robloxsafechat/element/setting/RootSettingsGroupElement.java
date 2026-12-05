@@ -1,5 +1,6 @@
 package me.thosea.robloxsafechat.element.setting;
 
+import com.mojang.blaze3d.Blaze3D;
 import me.thosea.robloxsafechat.element.GroupElement;
 import me.thosea.robloxsafechat.element.SafechatElement;
 import me.thosea.robloxsafechat.other.ReadErrorMessage;
@@ -8,10 +9,10 @@ import me.thosea.robloxsafechat.vcommon.config.ConfigHandler;
 import me.thosea.robloxsafechat.vcommon.config.SafechatConfig;
 import me.thosea.robloxsafechat.vcommon.entry.SafechatGroup;
 import me.thosea.robloxsafechat.vcommon.msg.MessageHandler;
-import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 public final class RootSettingsGroupElement extends GroupElement {
@@ -52,21 +53,21 @@ public final class RootSettingsGroupElement extends GroupElement {
 
 		list.add(new SettingsButtonElement(Component.translatable("config_tg_website"), () -> {
 			Minecraft minecraft = Minecraft.getInstance();
-			Screen parent = minecraft.screen;
-			Minecraft.getInstance().setScreen(new ConfirmLinkScreen(
+			Screen parent = minecraft.gui.screen();
+			minecraft.gui.setScreen(new ConfirmLinkScreen(
 					confirm -> {
-						if(confirm) Util.getPlatform().openUri(SafechatConstants.ONLINE_URI);
-						minecraft.setScreen(parent);
+						if(confirm) Blaze3D.openUri(SafechatConstants.ONLINE_URI);
+						minecraft.gui.setScreen(parent);
 					},
-					SafechatConstants.ONLINE_URL,
+					SafechatConstants.ONLINE_URI,
 					/*trusted*/ true
 			));
 		}));
 		list.add(new SettingsButtonElement(Component.translatable("config_open_folder"), () -> {
-			Util.getPlatform().openUri(SafechatConstants.DATA_FOLDER.toUri());
+			Blaze3D.openUri(SafechatConstants.DATA_FOLDER.toUri());
 		}));
 		list.add(new SettingsButtonElement(Component.translatable("config_open_presets_folder"), () -> {
-			Util.getPlatform().openUri(SafechatConstants.PRESETS_FOLDER.toUri());
+			Blaze3D.openUri(SafechatConstants.PRESETS_FOLDER.toUri());
 		}));
 		list.add(new SettingsButtonElement(Component.translatable("config_reload"), () -> {
 			ConfigHandler.reload();
@@ -76,8 +77,8 @@ public final class RootSettingsGroupElement extends GroupElement {
 	}
 
 	@Override
-	public boolean mouseClicked(double mouseX, double mouseY, int clickType) {
-		if(super.mouseClicked(mouseX, mouseY, clickType)) {
+	public boolean mouseClicked(MouseButtonEvent event) {
+		if(super.mouseClicked(event)) {
 			list.forEach(SafechatElement::refresh);
 			return true;
 		} else {

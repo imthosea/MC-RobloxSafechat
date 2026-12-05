@@ -2,7 +2,8 @@ package me.thosea.robloxsafechat.element;
 
 import me.thosea.robloxsafechat.utils.SafechatButton;
 import me.thosea.robloxsafechat.utils.WindowUtils;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
@@ -63,7 +64,7 @@ public abstract class GroupElement extends SafechatElement {
 	}
 
 	@Override
-	public void render(GuiGraphics graphics) {
+	public void render(GuiGraphicsExtractor graphics) {
 		super.render(graphics);
 		if(isSelected()) {
 			for(SafechatElement element : listView()) {
@@ -73,12 +74,12 @@ public abstract class GroupElement extends SafechatElement {
 	}
 
 	@Override
-	public boolean mouseClicked(double mouseX, double mouseY, int clickType) {
-		if(super.mouseClicked(mouseX, mouseY, clickType)) {
+	public boolean mouseClicked(MouseButtonEvent event) {
+		if(super.mouseClicked(event)) {
 			return true;
 		} else if(isSelected()) {
 			for(SafechatElement element : listView()) {
-				if(element.mouseClicked(mouseX, mouseY, clickType)) {
+				if(element.mouseClicked(event)) {
 					return true;
 				}
 			}
