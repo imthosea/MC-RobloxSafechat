@@ -79,14 +79,14 @@ public abstract class MixinChatScreen extends Screen {
 
 	@Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
 	private void onMouseClicked(double x, double y, int type, CallbackInfoReturnable<Boolean> cir) {
-		if(safechat$ctx != null) {
+		if(safechat$chatsButton.mouseClicked(x, y, type)) {
+			cir.setReturnValue(true);
+		} else if(safechat$settingsButton.mouseClicked(x, y, type)) {
+			cir.setReturnValue(true);
+		} else if(safechat$ctx != null) {
 			if(!safechat$ctx.root().mouseClicked((int) x, (int) y, type)) {
 				safechat$ctx = null;
 			}
-			cir.setReturnValue(true);
-		} else if(safechat$chatsButton.mouseClicked(x, y, type)) {
-			cir.setReturnValue(true);
-		} else if(safechat$settingsButton.mouseClicked(x, y, type)) {
 			cir.setReturnValue(true);
 		}
 	}
@@ -130,12 +130,13 @@ public abstract class MixinChatScreen extends Screen {
 
 		@Override
 		public void onPress() {
-			safechat$ctx = new ChatScreenContext(this, getRoot.get());
+			if(selected()) {
+				safechat$ctx = null;
+			} else {
+				safechat$ctx = new ChatScreenContext(this, getRoot.get());
+			}
 		}
 
-		private boolean selected() {
-			return safechat$ctx != null && safechat$ctx.openedButton() == this;
-		}
 		@Override
 		public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float f) {
 			ResourceLocation icon;
@@ -152,6 +153,10 @@ public abstract class MixinChatScreen extends Screen {
 			RenderSystem.defaultBlendFunc();
 			graphics.blit(icon, getX(), getY(), 0, 0, this.width, this.height, 12, 12);
 			RenderSystem.disableBlend();
+		}
+
+		private boolean selected() {
+			return safechat$ctx != null && safechat$ctx.openedButton() == this;
 		}
 
 		// Don't allow arrow keys
