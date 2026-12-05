@@ -97,8 +97,9 @@ public class SafechatButton extends Button.Plain {
 
 	public void render(GuiGraphicsExtractor graphics) {
 		// for 26.3 & 26.4 compat
+		handleCursor(graphics);
 		extractDefaultSprite(graphics);
-		extractString(graphics);
+		this.extractString(graphics);
 		tooltip.refreshTooltipForNextRenderPass(
 				graphics, graphics.mouseX, graphics.mouseY,
 				isHovered(), isFocused(), getRectangle()
