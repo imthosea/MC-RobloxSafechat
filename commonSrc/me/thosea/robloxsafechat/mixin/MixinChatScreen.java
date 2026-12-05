@@ -86,14 +86,14 @@ public abstract class MixinChatScreen extends Screen {
 
 	@Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
 	private void onMouseClicked(MouseButtonEvent event, boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
-		if(safechat$ctx != null) {
+		if(safechat$chatsButton.mouseClicked(event, /*double*/ false)) {
+			cir.setReturnValue(true);
+		} else if(safechat$settingsButton.mouseClicked(event, /*double*/ false)) {
+			cir.setReturnValue(true);
+		} else if(safechat$ctx != null) {
 			if(!safechat$ctx.root().mouseClicked(event)) {
 				safechat$ctx = null;
 			}
-			cir.setReturnValue(true);
-		} else if(safechat$chatsButton.mouseClicked(event, /*double*/ false)) {
-			cir.setReturnValue(true);
-		} else if(safechat$settingsButton.mouseClicked(event, /*double*/ false)) {
 			cir.setReturnValue(true);
 		}
 	}
@@ -170,12 +170,13 @@ public abstract class MixinChatScreen extends Screen {
 
 		@Override
 		public void onPress(InputWithModifiers input) {
-			safechat$ctx = new ChatScreenContext(this, getRoot.get());
+			if(selected()) {
+				safechat$ctx = null;
+			} else {
+				safechat$ctx = new ChatScreenContext(this, getRoot.get());
+			}
 		}
 
-		private boolean selected() {
-			return safechat$ctx != null && safechat$ctx.openedButton() == this;
-		}
 		// 26.3
 		/* @Override */
 		public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
@@ -200,6 +201,10 @@ public abstract class MixinChatScreen extends Screen {
 			} catch(Throwable e) {
 				throw new RuntimeException(e);
 			}
+		}
+
+		private boolean selected() {
+			return safechat$ctx != null && safechat$ctx.openedButton() == this;
 		}
 
 		// Don't allow arrow keys
