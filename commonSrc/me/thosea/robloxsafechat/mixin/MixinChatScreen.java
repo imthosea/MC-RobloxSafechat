@@ -9,7 +9,6 @@ import me.thosea.robloxsafechat.other.ChatScreenContext;
 import me.thosea.robloxsafechat.vcommon.config.ConfigHandler;
 import me.thosea.robloxsafechat.vcommon.config.SafechatConfig;
 import me.thosea.robloxsafechat.vcommon.msg.MessageHandler;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
@@ -67,7 +66,7 @@ public abstract class MixinChatScreen extends Screen {
 	}
 
 	@Inject(method = "render", at = @At("TAIL"))
-	private void afterRender(GuiGraphics graphics, int mouseX, int mouseY, float f, CallbackInfo ci) {
+	private void afterRender(GuiGraphics graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
 		if(safechat$ctx == null) return;
 		float scale = SafechatConfig.INSTANCE.scale.get();
 		var button = safechat$ctx.openedButton();
@@ -94,7 +93,7 @@ public abstract class MixinChatScreen extends Screen {
 	}
 
 	@Inject(method = "resize", at = @At("HEAD"))
-	private void onResize(Minecraft minecraft, int i, int j, CallbackInfo ci) {
+	private void onResize(CallbackInfo ci) {
 		safechat$ctx = null;
 	}
 
