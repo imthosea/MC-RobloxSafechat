@@ -2,6 +2,7 @@
 minecraft = "1.21.1"
 java = "21"
 isObfuscated = "true"
+useMixinExtras = "false"
 
 neoform = "1.21.1-20240808.144430"
 neoforge = "21.1.265"
