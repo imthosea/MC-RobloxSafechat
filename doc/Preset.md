@@ -4,12 +4,15 @@ Unlike the config, there's no GUI for this, so you'll need to modify files to cu
 
 You can find all your presets in `<minecraft dir>/config/robloxsafechat/presets`. By default there's five: Roblox, Modern Roblox, Hypixel, Rec Room, and SSBU. These defaults will be regenerated if the presets folder is deleted.
 
-Each XML file in the folder is a preset you can select in the config menu.  
-<img src="../doc_assets/presets.png" width="250"><p>
+Each XML file in the folder is a preset you can select in the config menu.
+
+<p>
+  <img height="300" src="../doc_assets/docs/2.png">
+</p>
 
 ## Making new presets
 
-So you want to make your own preset? Thankfully it's quite simple to.
+So you want to make your own preset? It's quite simple, really.
 
 Make sure the root tag of the XML is `<mcsafechat></mcsafechat>`.
 
@@ -24,23 +27,24 @@ and a group is defined like this:
 </Group>
 ```
 
-What if we put some together?
+What if we put some together? (You can also download the XML <a href="../doc_assets/docs/GroupsDemo.xml?raw=true" target="_blank">here.</a>)
 ```xml
 <mcsafechat>
-  <Chat text="This is in the root group"/>
-  <Group name="Here's a group">
-    <Chat text="...with a chat inside it!"/>
-  </Group>
-  <Group name="Group and soup">
-    <Chat text="Do you like soup?"/>
-    <Group name="Group inside a group">
-      <Chat text="This chat is inside a group that's in a group that's in the root group."/>
-      <Chat text="This one too."/>
+  <Chat text="This is in the root group."/>
+  <Group name="Here's a group!">
+    <Chat text="This is in the above group!"/>
+    <Group name="This group is inside the above group!">
+      <Chat text="This is inside a group inside the root group!"/>
     </Group>
+  </Group>
+  <Group name="Group and Soup">
+    <Chat text="Do you like soup?"/>
   </Group>
 </mcsafechat>
 ```
-<img src="../doc_assets/preset_example.png" width="250"><p>
+<p>
+  <img height="500" src="../doc_assets/docs/3.png" />
+</p>
 
 Simple enough right?
 And now that you know how to make presets, you can customize it however you want, medium, rare, or well done.

@@ -1,12 +1,14 @@
 ## Config file
-The config file is located in the safechat folder under `<minecraft dir>/config/robloxsafechat/config.json`.  
-Usually, you shouldn't need to modify this file because there is an in-game settings GUI:  
-<img src="../doc_assets/config.png" width="250"><p>
+The config file is located in the safechat folder under `<minecraft dir>/config/robloxsafechat/config.json`.
+Usually, you shouldn't need to modify this file because there is an in-game settings GUI:
+<p>
+  <img height="300" src="../doc_assets/docs/1.png" />
+</p>
 
 But, if you do modify the file, you can set decimal values to outside the range that's allowed in game, like having a scale smaller than 0.4 or bigger than 1.2.
-Do note that doing so may cause you problems, though.
+Do note that doing so may cause problems, though.
 
-The default config will regenerate if the file is deleted. And that default config is as follows:
+The default config will regenerate if the file is deleted. And that config is as follows:
 ```json
 {
   "config_version": 3,

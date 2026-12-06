@@ -1,0 +1,12 @@
+<mcsafechat>
+    <Chat text="This is in the root group."/>
+    <Group name="Here's a group!">
+        <Chat text="This is in the above group!"/>
+        <Group name="This group is inside the above group!">
+            <Chat text="This is inside a group inside the root group!"/>
+        </Group>
+    </Group>
+    <Group name="Group and Soup">
+        <Chat text="Do you like soup?"/>
+    </Group>
+</mcsafechat>
